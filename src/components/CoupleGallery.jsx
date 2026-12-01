@@ -1,53 +1,53 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2, Sparkles, Heart } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Heart } from 'lucide-react';
 import SectionDivider from './SectionDivider';
 
-import coupleHeroImg from '../assets/gallery/couple-hero.jpg';
-import gallery1Img from '../assets/gallery/couple-gallery-1.jpg';
-import gallery2Img from '../assets/gallery/couple-gallery-2.jpg';
-import gallery3Img from '../assets/gallery/couple-gallery-3.jpg';
+import coupleSwingImg from '../assets/gallery/couple-swing.jpg';
+import brideImg from '../assets/gallery/bride.jpg';
+import coupleArchImg from '../assets/gallery/couple-arch.jpg';
+import groomImg from '../assets/gallery/groom.jpg';
 
 const photos = [
   {
     id: 1,
-    src: coupleHeroImg,
+    src: coupleSwingImg,
     title: 'Urvi & Jigar',
-    subtitle: 'The Royal Wedding Portrait',
+    subtitle: 'Hand in Hand Forever',
     caption: 'Two hearts embarking on an eternal sacred journey.',
     aspect: 'aspect-[4/5]',
-    colSpan: 'md:col-span-7',
-    featured: true,
+    colSpan: 'md:col-span-5',
+    objectPosition: 'object-center',
   },
   {
     id: 2,
-    src: gallery1Img,
-    title: 'Auspicious Beginnings',
-    subtitle: 'Traditional Moments & Prayers',
-    caption: 'Blessed by elders, rooted in timeless traditions.',
-    aspect: 'aspect-[4/5]',
-    colSpan: 'md:col-span-5',
-    featured: false,
+    src: coupleArchImg,
+    title: 'Better Together',
+    subtitle: 'Our Engagement Portrait',
+    caption: 'A promise sealed with rings, smiles, and endless love.',
+    aspect: 'aspect-[4/3]',
+    colSpan: 'md:col-span-7',
+    objectPosition: 'object-center',
   },
   {
     id: 3,
-    src: gallery2Img,
-    title: 'Laughter & Festivity',
-    subtitle: 'Haldi & Sangeet Celebrations',
-    caption: 'Filled with music, vibrant colors, and unforgettable joy.',
-    aspect: 'aspect-[16/10]',
-    colSpan: 'md:col-span-7',
-    featured: false,
+    src: brideImg,
+    title: 'Urvi',
+    subtitle: 'The Radiant Bride',
+    caption: 'Grace, warmth, and joy ready for a beautiful new chapter.',
+    aspect: 'aspect-[4/5]',
+    colSpan: 'md:col-span-6',
+    objectPosition: 'object-top',
   },
   {
     id: 4,
-    src: gallery3Img,
-    title: 'Together Forever',
-    subtitle: 'A Lifetime of Love',
-    caption: 'Hand in hand, ready for tomorrow and always.',
+    src: groomImg,
+    title: 'Jigar',
+    subtitle: 'The Royal Groom',
+    caption: 'Stepping into forever with love, devotion, and a smile.',
     aspect: 'aspect-[4/5]',
-    colSpan: 'md:col-span-5',
-    featured: false,
+    colSpan: 'md:col-span-6',
+    objectPosition: 'object-top',
   },
 ];
 
@@ -120,7 +120,7 @@ export default function CoupleGallery() {
                   <img
                     src={photo.src}
                     alt={photo.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                    className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-700 ease-out group-hover:scale-108`}
                     loading="lazy"
                   />
 

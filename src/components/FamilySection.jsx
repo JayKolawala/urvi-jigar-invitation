@@ -118,11 +118,10 @@ export default function FamilySection() {
                   {kolawalaFamily.couples.map((c) => (
                     <div
                       key={c.husband}
-                      className={`p-3 rounded-xl text-center transition-all ${
-                        c.highlight
-                          ? 'bg-pearl-muted/90 border border-gold/50 shadow-sm'
-                          : 'bg-pearl-muted/40 border border-gold/20 hover:border-gold/40'
-                      }`}
+                      className={`p-3 rounded-xl text-center transition-all ${c.highlight
+                        ? 'bg-pearl-muted/90 border border-gold/50 shadow-sm'
+                        : 'bg-pearl-muted/40 border border-gold/20 hover:border-gold/40'
+                        }`}
                     >
                       <p className="font-cormorant text-lg sm:text-xl font-medium text-charcoal">
                         <span>{c.wife}</span>
@@ -139,7 +138,7 @@ export default function FamilySection() {
                 {/* Sibling Highlight */}
                 <div className="text-center p-3 rounded-xl bg-pearl-muted/60 border border-gold/30">
                   <span className="font-editorial text-[9px] tracking-[0.2em] uppercase text-gold-deep font-bold block mb-1">
-                    Brother of the Bride
+                    Sibling of the Bride
                   </span>
                   <p className="font-cormorant text-xl font-semibold text-charcoal">
                     {kolawalaFamily.sibling.name}
@@ -149,7 +148,7 @@ export default function FamilySection() {
                 {/* Youngsters */}
                 <div className="text-center pt-2">
                   <span className="font-editorial text-[9px] tracking-[0.2em] uppercase text-charcoal-muted font-bold block mb-2">
-                    Youngsters &bull; Siblings &amp; Cousins
+                    Youngsters &bull;  Cousins
                   </span>
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     {kolawalaFamily.youngsters.map((name) => (
