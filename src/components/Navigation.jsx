@@ -74,8 +74,8 @@ export default function Navigation() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled
-          ? 'bg-pearl-dark/95 backdrop-blur-md border-b border-gold/30 shadow-[0_8px_30px_rgba(3,10,12,0.6)] py-2 sm:py-2.5'
-          : 'bg-pearl-dark/75 backdrop-blur-sm border-b border-gold/15 py-3 sm:py-3.5'
+          ? 'bg-ih-velvet/95 backdrop-blur-md border-b border-ih-gold/45 shadow-[0_8px_30px_rgba(42,20,20,0.35)] py-2 sm:py-2.5'
+          : 'bg-ih-velvet/90 backdrop-blur-sm border-b border-ih-gold/25 py-3 sm:py-3.5'
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -89,13 +89,13 @@ export default function Navigation() {
             <img
               src={ujLogo}
               alt="U & J Monogram"
-              className="h-11 sm:h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(203,161,76,0.4)] transition-transform duration-300 group-hover:scale-105"
+              className="h-11 sm:h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(213,166,66,0.45)] transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:flex flex-col text-left">
-              <span className="font-cormorant text-base lg:text-lg text-charcoal font-semibold tracking-wide leading-none">
-                Urvi <span className="font-script text-gold-dark text-lg">&amp;</span> Jigar
+              <span className="font-cormorant text-base lg:text-lg text-ih-on-maroon font-semibold tracking-wide leading-none">
+                Urvi <span className="font-script text-ih-gold text-lg">&amp;</span> Jigar
               </span>
-              <span className="font-editorial text-[9px] tracking-[0.25em] uppercase text-gold-deep mt-0.5">
+              <span className="font-editorial text-[9px] tracking-[0.25em] uppercase text-ih-gold mt-0.5">
                 The Wedding
               </span>
             </div>
@@ -111,8 +111,8 @@ export default function Navigation() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`px-3 py-1.5 rounded-full font-editorial text-xs tracking-[0.18em] uppercase transition-all duration-300 ${isActive
-                    ? 'text-gold-light bg-gold/15 border border-gold/50 shadow-sm'
-                    : 'text-charcoal-light hover:text-gold-light hover:bg-gold/10'
+                    ? 'text-ih-on-gold bg-ih-gold border border-ih-gold shadow-sm font-semibold'
+                    : 'text-ih-on-maroon/85 hover:text-ih-gold hover:bg-ih-maroon/60'
                     }`}
                 >
                   {link.label}
@@ -123,14 +123,14 @@ export default function Navigation() {
 
           {/* Quick Date Tag & Mobile Menu Button */}
           <div className="flex items-center gap-2">
-            <span className="hidden xl:inline-block px-3 py-1 rounded-full border border-gold/30 bg-pearl-muted text-[10px] tracking-[0.2em] uppercase font-editorial text-gold-deep">
+            <span className="hidden xl:inline-block px-3 py-1 rounded-full border border-ih-gold/50 bg-ih-maroon text-[10px] tracking-[0.2em] uppercase font-editorial text-ih-on-maroon">
               31 Jan – 2 Feb 2027
             </span>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="md:hidden p-2 rounded-full border border-gold/40 bg-pearl-muted text-gold-dark hover:text-gold-light hover:border-gold transition-colors focus:outline-none"
+              className="md:hidden p-2 rounded-full border border-ih-gold/50 bg-ih-maroon text-ih-gold hover:text-ih-on-maroon hover:border-ih-gold transition-colors focus:outline-none"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
             >
@@ -144,14 +144,14 @@ export default function Navigation() {
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-ih-ink/65 backdrop-blur-sm md:hidden"
           aria-hidden="true"
         />
       )}
 
       {/* Mobile Menu Panel */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-[80%] max-w-xs bg-pearl-dark border-l border-gold/30 shadow-2xl p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out md:hidden ${isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed inset-y-0 right-0 z-50 w-[80%] max-w-xs bg-ih-velvet border-l border-ih-gold/40 shadow-2xl p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out md:hidden ${isOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         role="dialog"
         aria-modal="true"
@@ -159,17 +159,17 @@ export default function Navigation() {
       >
         <div>
           {/* Drawer Header */}
-          <div className="flex items-center justify-between pb-5 border-b border-gold/20">
+          <div className="flex items-center justify-between pb-5 border-b border-ih-gold/30">
             <div className="flex items-center gap-2">
               <img src={ujLogo} alt="U & J Monogram" className="h-8 w-auto object-contain" />
               <div className="flex flex-col">
-                <span className="font-cormorant text-base text-charcoal font-semibold">Urvi &amp; Jigar</span>
-                <span className="font-editorial text-[8px] tracking-[0.2em] text-gold-deep uppercase">Wedding</span>
+                <span className="font-cormorant text-base text-ih-on-maroon font-semibold">Urvi &amp; Jigar</span>
+                <span className="font-editorial text-[8px] tracking-[0.2em] text-ih-gold uppercase">Wedding</span>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-full border border-gold/30 text-gold-dark hover:text-gold-light"
+              className="p-1.5 rounded-full border border-ih-gold/40 text-ih-gold hover:text-ih-on-maroon"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -187,11 +187,11 @@ export default function Navigation() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-editorial text-xs tracking-[0.2em] uppercase transition-all duration-200 ${isActive
-                    ? 'text-gold-light bg-gold/20 border border-gold/60 font-semibold'
-                    : 'text-charcoal-light hover:text-gold-light hover:bg-gold/10'
+                    ? 'text-ih-on-gold bg-ih-gold border border-ih-gold font-semibold'
+                    : 'text-ih-on-maroon/90 hover:text-ih-gold hover:bg-ih-maroon/50'
                     }`}
                 >
-                  <Icon className="w-4 h-4 text-gold-dark" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-ih-on-gold' : 'text-ih-gold'}`} />
                   <span>{link.label}</span>
                 </a>
               );
@@ -200,11 +200,11 @@ export default function Navigation() {
         </div>
 
         {/* Drawer Footer */}
-        <div className="pt-6 border-t border-gold/20 text-center">
-          <p className="font-editorial text-[9px] tracking-[0.22em] uppercase text-gold-deep">
+        <div className="pt-6 border-t border-ih-gold/25 text-center">
+          <p className="font-editorial text-[9px] tracking-[0.22em] uppercase text-ih-gold">
             31 January – 2 February 2027
           </p>
-          <p className="font-cormorant italic text-xs text-charcoal-muted mt-1">
+          <p className="font-cormorant italic text-xs text-ih-on-maroon/75 mt-1">
             &ldquo;Two hearts, one lifetime.&rdquo;
           </p>
         </div>

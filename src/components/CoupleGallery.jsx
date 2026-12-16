@@ -75,8 +75,8 @@ export default function CoupleGallery() {
   return (
     <section id="gallery" className="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden scroll-mt-16 sm:scroll-mt-20">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-sage/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-ih-gold/15 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-ih-maroon/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -87,13 +87,13 @@ export default function CoupleGallery() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <span className="font-editorial text-[10px] sm:text-xs md:text-sm tracking-[0.3em] uppercase text-gold-deep font-semibold block mb-2">
+          <span className="font-editorial text-[10px] sm:text-xs md:text-sm tracking-[0.3em] uppercase text-ih-maroon font-semibold block mb-2">
             Captured Moments
           </span>
-          <h2 className="font-cormorant text-3xl sm:text-5xl md:text-6xl text-charcoal font-normal">
+          <h2 className="font-cormorant text-3xl sm:text-5xl md:text-6xl text-ih-ink font-normal">
             Moments of Forever
           </h2>
-          <p className="font-cormorant italic text-base sm:text-lg text-charcoal-light mt-2 max-w-md mx-auto">
+          <p className="font-cormorant italic text-base sm:text-lg text-ih-ink-muted mt-2 max-w-md mx-auto">
             &ldquo;Every photograph tells the story of our love and cherished celebrations.&rdquo;
           </p>
         </motion.div>
@@ -113,10 +113,10 @@ export default function CoupleGallery() {
             >
               <div
                 onClick={() => openLightbox(idx)}
-                className="group relative w-full h-full rounded-2xl overflow-hidden bg-pearl-light border-2 border-gold/40 hover:border-gold shadow-card hover:shadow-luxury transition-all duration-500 cursor-pointer flex flex-col justify-between"
+                className="group relative w-full h-full rounded-2xl overflow-hidden bg-ih-ivory-card border-2 border-ih-gold/65 hover:border-ih-maroon/70 shadow-card hover:shadow-luxury transition-all duration-500 cursor-pointer flex flex-col justify-between"
               >
                 {/* Photo Container */}
-                <div className={`relative w-full ${photo.aspect} overflow-hidden bg-pearl-muted`}>
+                <div className={`relative w-full ${photo.aspect} overflow-hidden bg-ih-ivory-alt`}>
                   <img
                     src={photo.src}
                     alt={photo.title}
@@ -125,29 +125,29 @@ export default function CoupleGallery() {
                   />
 
                   {/* Gradient Shadow Inset */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-pearl-dark/90 via-pearl-dark/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ih-velvet/55 via-transparent to-transparent opacity-70 group-hover:opacity-45 transition-opacity" />
 
                   {/* Hover Zoom Icon Pill */}
-                  <div className="absolute top-4 right-4 p-2.5 rounded-full bg-pearl-dark/80 backdrop-blur-md border border-gold/50 text-gold-light opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100">
+                  <div className="absolute top-4 right-4 p-2.5 rounded-full bg-ih-maroon/90 backdrop-blur-md border border-ih-gold text-ih-on-maroon opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-90 group-hover:scale-100">
                     <Maximize2 className="w-4 h-4" />
                   </div>
 
                   {/* Corner Accent */}
-                  <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-gold/60 pointer-events-none" />
+                  <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-ih-gold pointer-events-none" />
                 </div>
 
                 {/* Caption Strip */}
-                <div className="p-4 sm:p-5 border-t border-gold/25 flex flex-col justify-between flex-grow bg-gradient-to-b from-pearl-light to-pearl-muted/70">
+                <div className="p-4 sm:p-5 border-t border-ih-maroon/15 flex flex-col justify-between flex-grow bg-gradient-to-b from-ih-ivory-card to-ih-ivory-alt/65">
                   <div className="flex items-center justify-between">
-                    <span className="font-editorial text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-gold-deep font-semibold">
+                    <span className="font-editorial text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-ih-red font-semibold">
                       {photo.subtitle}
                     </span>
-                    <Heart className="w-3.5 h-3.5 text-gold-dark/60 group-hover:text-gold-dark transition-colors" />
+                    <Heart className="w-3.5 h-3.5 text-ih-maroon/65 group-hover:text-ih-maroon transition-colors" />
                   </div>
-                  <h3 className="font-cormorant text-xl sm:text-2xl text-charcoal font-semibold mt-1">
+                  <h3 className="font-cormorant text-xl sm:text-2xl text-ih-ink font-semibold mt-1">
                     {photo.title}
                   </h3>
-                  <p className="font-sans text-xs sm:text-sm text-charcoal-light mt-1 leading-relaxed">
+                  <p className="font-sans text-xs sm:text-sm text-ih-ink-muted mt-1 leading-relaxed">
                     {photo.caption}
                   </p>
                 </div>
@@ -165,7 +165,7 @@ export default function CoupleGallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-ih-ink/90 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="Image Lightbox"
@@ -173,7 +173,7 @@ export default function CoupleGallery() {
             {/* Close Button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-5 right-5 sm:top-8 sm:right-8 z-50 p-2.5 rounded-full bg-pearl-dark/80 border border-gold/50 text-gold-light hover:bg-gold/20 transition-all cursor-pointer"
+              className="absolute top-5 right-5 sm:top-8 sm:right-8 z-50 p-2.5 rounded-full bg-ih-maroon/90 border border-ih-gold text-ih-on-maroon hover:bg-ih-gold hover:text-ih-on-gold transition-all cursor-pointer"
               aria-label="Close photo view"
             >
               <X className="w-5 h-5" />
@@ -182,7 +182,7 @@ export default function CoupleGallery() {
             {/* Prev Photo Button */}
             <button
               onClick={prevPhoto}
-              className="absolute left-3 sm:left-6 z-50 p-3 rounded-full bg-pearl-dark/80 border border-gold/50 text-gold-light hover:bg-gold/20 transition-all cursor-pointer"
+              className="absolute left-3 sm:left-6 z-50 p-3 rounded-full bg-ih-maroon/90 border border-ih-gold text-ih-on-maroon hover:bg-ih-gold hover:text-ih-on-gold transition-all cursor-pointer"
               aria-label="Previous photo"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -191,7 +191,7 @@ export default function CoupleGallery() {
             {/* Next Photo Button */}
             <button
               onClick={nextPhoto}
-              className="absolute right-3 sm:right-6 z-50 p-3 rounded-full bg-pearl-dark/80 border border-gold/50 text-gold-light hover:bg-gold/20 transition-all cursor-pointer"
+              className="absolute right-3 sm:right-6 z-50 p-3 rounded-full bg-ih-maroon/90 border border-ih-gold text-ih-on-maroon hover:bg-ih-gold hover:text-ih-on-gold transition-all cursor-pointer"
               aria-label="Next photo"
             >
               <ChevronRight className="w-6 h-6" />
@@ -205,21 +205,21 @@ export default function CoupleGallery() {
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-3xl max-h-[85vh] flex flex-col items-center justify-center rounded-2xl overflow-hidden border-2 border-gold/60 shadow-2xl bg-pearl-dark"
+              className="relative max-w-3xl max-h-[85vh] flex flex-col items-center justify-center rounded-2xl overflow-hidden border-2 border-ih-gold shadow-2xl bg-ih-velvet"
             >
               <img
                 src={photos[activePhotoIndex].src}
                 alt={photos[activePhotoIndex].title}
                 className="max-w-full max-h-[70vh] object-contain"
               />
-              <div className="w-full p-4 sm:p-5 text-center bg-pearl-dark/95 border-t border-gold/30">
-                <span className="font-editorial text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-gold-deep font-semibold">
+              <div className="w-full p-4 sm:p-5 text-center bg-ih-velvet border-t border-ih-gold/40">
+                <span className="font-editorial text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-ih-gold font-semibold">
                   {photos[activePhotoIndex].subtitle}
                 </span>
-                <h3 className="font-cormorant text-2xl text-charcoal font-semibold mt-0.5">
+                <h3 className="font-cormorant text-2xl text-ih-on-maroon font-semibold mt-0.5">
                   {photos[activePhotoIndex].title}
                 </h3>
-                <p className="font-cormorant italic text-sm text-charcoal-light mt-1">
+                <p className="font-cormorant italic text-sm text-ih-on-maroon/80 mt-1">
                   &ldquo;{photos[activePhotoIndex].caption}&rdquo;
                 </p>
               </div>

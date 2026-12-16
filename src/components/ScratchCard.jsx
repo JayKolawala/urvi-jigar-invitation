@@ -1,13 +1,10 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function ScratchCard({
-  dayNumber,
   dayTitle,
   dateString,
-  themeColor = 'gold',
   children,
 }) {
   const canvasRef = useRef(null);
@@ -39,17 +36,17 @@ export default function ScratchCard({
     // Reset composite operation
     ctx.globalCompositeOperation = 'source-over';
 
-    // Base background: Royal burnished gold gradient
+    // Base background: Royal burnished gold foil gradient
     const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, '#CBA14C');
-    gradient.addColorStop(0.3, '#E5BF67');
-    gradient.addColorStop(0.6, '#B88A36');
-    gradient.addColorStop(1, '#9E7428');
+    gradient.addColorStop(0, '#D5A642');
+    gradient.addColorStop(0.3, '#E8BF63');
+    gradient.addColorStop(0.6, '#BA8828');
+    gradient.addColorStop(1, '#9E701C');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
 
     // Subtle jali / geometric ornamental texture pattern
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.strokeStyle = 'rgba(255, 248, 233, 0.22)';
     ctx.lineWidth = 1;
     const step = 24;
     for (let x = -width; x < width * 2; x += step) {
@@ -65,11 +62,11 @@ export default function ScratchCard({
     }
 
     // Gilded inner decorative frame
-    ctx.strokeStyle = 'rgba(255, 253, 248, 0.45)';
+    ctx.strokeStyle = 'rgba(112, 38, 50, 0.45)';
     ctx.lineWidth = 2;
     ctx.strokeRect(10, 10, width - 20, height - 20);
 
-    ctx.strokeStyle = 'rgba(255, 253, 248, 0.25)';
+    ctx.strokeStyle = 'rgba(255, 248, 233, 0.45)';
     ctx.lineWidth = 1;
     ctx.strokeRect(14, 14, width - 28, height - 28);
 
@@ -77,30 +74,30 @@ export default function ScratchCard({
     const cx = width / 2;
     const cy = height / 2 - 15;
 
-    ctx.fillStyle = '#0E242B';
+    ctx.fillStyle = '#702632';
     ctx.beginPath();
     ctx.arc(cx, cy, 38, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = '#CBA14C';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#D5A642';
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     // Sparkle icon / text inside badge
     ctx.font = 'bold 18px Georgia, serif';
-    ctx.fillStyle = '#F4D48A';
+    ctx.fillStyle = '#FFF8E9';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('✨', cx, cy - 2);
 
     // Scratch Prompt Text
     ctx.font = '600 12px "DM Sans", sans-serif';
-    ctx.fillStyle = '#0B1E24';
+    ctx.fillStyle = '#2A1414';
     ctx.letterSpacing = '2px';
     ctx.fillText('SCRATCH TO REVEAL', cx, cy + 62);
 
-    ctx.font = '400 10px "DM Sans", sans-serif';
-    ctx.fillStyle = '#2A1D07';
+    ctx.font = '500 10px "DM Sans", sans-serif';
+    ctx.fillStyle = '#4F1721';
     ctx.fillText('Touch or drag across the card', cx, cy + 80);
   }, []);
 
@@ -206,7 +203,7 @@ export default function ScratchCard({
         particleCount: 40,
         spread: 65,
         origin: { y: 0.65 },
-        colors: ['#CBA14C', '#F4D48A', '#2D7584', '#FFFDF9'],
+        colors: ['#D5A642', '#702632', '#A83D3D', '#3D684A', '#FFF8E9'],
         disableForReducedMotion: true,
       });
     } catch {
@@ -261,17 +258,17 @@ export default function ScratchCard({
       {/* Outer Luxury Card Shell */}
       <div
         ref={containerRef}
-        className="relative w-full min-h-[360px] sm:min-h-[380px] rounded-2xl bg-pearl-light border-2 border-gold/40 shadow-luxury overflow-hidden flex flex-col justify-between"
+        className="relative w-full min-h-[360px] sm:min-h-[380px] rounded-2xl bg-ih-ivory-card border-2 border-ih-gold/70 shadow-luxury overflow-hidden flex flex-col justify-between"
       >
         {/* Hidden Reveal Content Underneath Canvas */}
         <div className="relative z-10 w-full h-full p-5 sm:p-6 flex flex-col justify-between text-center select-none">
           {/* Card Day Header */}
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-gold/25">
-              <span className="font-editorial text-[10px] tracking-[0.25em] uppercase text-gold-deep font-bold">
+            <div className="flex items-center justify-between pb-3 border-b border-ih-maroon/20">
+              <span className="font-editorial text-[10px] tracking-[0.25em] uppercase text-ih-maroon font-bold">
                 {dayTitle}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-[9px] font-editorial uppercase tracking-wider text-gold-light">
+              <span className="px-2.5 py-0.5 rounded-full bg-ih-maroon text-[9px] font-editorial uppercase tracking-wider text-ih-on-maroon">
                 {dateString}
               </span>
             </div>
@@ -281,12 +278,12 @@ export default function ScratchCard({
           </div>
 
           {/* Reveal Status Tag */}
-          <div className="pt-3 border-t border-gold/20 flex items-center justify-between text-[10px] text-charcoal-muted font-sans">
-            <span className="flex items-center gap-1.5 text-gold-light font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5 text-gold-dark" />
+          <div className="pt-3 border-t border-ih-maroon/15 flex items-center justify-between text-[10px] text-ih-ink-muted font-sans">
+            <span className="flex items-center gap-1.5 text-ih-green font-semibold">
+              <CheckCircle2 className="w-3.5 h-3.5 text-ih-green" />
               <span>Festivity Unlocked!</span>
             </span>
-            <span className="font-editorial text-[9px] tracking-widest uppercase text-gold-deep/80">
+            <span className="font-editorial text-[9px] tracking-widest uppercase text-ih-maroon font-semibold">
               Revealed
             </span>
           </div>
@@ -312,12 +309,12 @@ export default function ScratchCard({
       {/* Progress pill below card */}
       <div className="mt-3 flex items-center gap-2">
         {!isRevealed ? (
-          <span className="font-editorial text-[10px] tracking-[0.2em] uppercase text-charcoal-muted">
-            Scratched: <strong className="text-gold-light">{scratchPercent}%</strong>
+          <span className="font-editorial text-[10px] tracking-[0.2em] uppercase text-ih-ink-muted">
+            Scratched: <strong className="text-ih-maroon">{scratchPercent}%</strong>
           </span>
         ) : (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pearl-muted border border-gold/40 text-gold-deep text-[10px] font-editorial uppercase tracking-wider shadow-sm">
-            <Sparkles className="w-3 h-3 text-gold-dark" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ih-ivory-alt border border-ih-gold/70 text-ih-maroon text-[10px] font-editorial uppercase tracking-wider font-semibold shadow-sm">
+            <Sparkles className="w-3 h-3 text-ih-gold" />
             <span>Celebration Unlocked</span>
           </div>
         )}

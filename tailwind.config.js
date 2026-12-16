@@ -7,47 +7,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Midnight Teal Royal Surfaces
+        // Indian Heritage Palette Tokens
+        ih: {
+          maroon: '#702632',
+          velvet: '#4F1721',
+          red: '#A83D3D',
+          gold: '#D5A642',
+          'gold-bright': '#E8BF63',
+          'gold-deep': '#8F6419',
+          ivory: '#F9EED8',
+          'ivory-card': '#FFFAF0',
+          'ivory-alt': '#F1DFB9',
+          green: '#3D684A',
+          terracotta: '#C77752',
+          ink: '#2A1414',
+          'ink-muted': '#5D3A35',
+          'on-maroon': '#FFF8E9',
+          'on-gold': '#2A1414',
+        },
+        // Warm Ivory & Card Surfaces (mapped for compatibility)
         pearl: {
-          DEFAULT: '#0A1E24',     // Deepest midnight teal canvas
-          light: '#112F38',       // Elevated palace card surface
-          dark: '#061418',        // Deepest vignette & footer shadow
-          muted: '#173E4A',       // Interactive pill & button background
+          DEFAULT: '#F9EED8',     // Ivory canvas
+          light: '#FFFAF0',       // Ivory card surface
+          dark: '#4F1721',        // Velvet maroon contrast surface
+          muted: '#F1DFB9',       // Ivory alt pill & inset surface
         },
-        // Radiant Burnished Gold Accents & Foil
+        // Burnished Gold Accents & Foil
         gold: {
-          DEFAULT: '#CBA14C',     // Primary burnished gold
-          light: '#F4D48A',       // Shimmering light gold
-          lighter: '#FDF2D6',     // Luminous gold glow
-          dark: '#E5BF67',        // Radiant warm gold (script, headings, highlights)
-          deep: '#F2CD74',        // Brilliant gold text
+          DEFAULT: '#D5A642',     // Primary burnished gold
+          light: '#E8BF63',       // Luminous gold highlight
+          lighter: '#FFF8E9',     // Soft ivory-gold glow
+          dark: '#702632',        // Maroon contrast accent on light surfaces
+          deep: '#8F6419',        // Deep antique gold readable on ivory
         },
-        // Soft Coral Rose & Golden Warmth
+        // Festive Terracotta & Crimson Rose
         rose: {
-          DEFAULT: '#D98F82',
-          light: '#193A43',       // Ambient teal aura
-          dark: '#E6A69B',
+          DEFAULT: '#C77752',     // Terracotta
+          light: '#F1DFB9',       // Warm ivory alt glow
+          dark: '#A83D3D',        // Festive red
         },
         'dusty-pink': {
-          DEFAULT: '#C77E72',
-          light: '#15333B',
+          DEFAULT: '#C77752',
+          light: '#F9EED8',
         },
-        // Palace Peacock Teal Accents
+        // Heritage Leaf Green
         sage: {
-          DEFAULT: '#2D7584',
-          light: '#439BAF',
-          muted: '#1B4752',
+          DEFAULT: '#3D684A',
+          light: '#528562',
+          muted: '#E8EFE6',
         },
         'deep-olive': {
-          DEFAULT: '#E5BF67',     // Uppercase tracking tags in burnished gold
-          dark: '#CBA14C',
-          light: '#F4D48A',
+          DEFAULT: '#702632',
+          dark: '#4F1721',
+          light: '#A83D3D',
         },
-        // High-Contrast Alabaster & Ivory Typography
+        // High-Contrast Deep Ink Typography
         charcoal: {
-          DEFAULT: '#FFFDF9',     // Pure Ivory for primary names & headings
-          light: '#E2ECE9',       // Clean, readable pale ivory for body text
-          muted: '#A5C1BC',       // Soft muted teal-grey for secondary details
+          DEFAULT: '#2A1414',     // Primary ink
+          light: '#472824',       // Body ink
+          muted: '#5D3A35',       // Muted ink
         },
       },
       fontFamily: {
@@ -57,10 +75,10 @@ export default {
         sans: ['"DM Sans"', 'sans-serif'],
       },
       boxShadow: {
-        'luxury': '0 20px 45px -15px rgba(3, 10, 12, 0.5), 0 0 1px 1px rgba(203, 161, 76, 0.35)',
-        'luxury-hover': '0 25px 50px -12px rgba(3, 10, 12, 0.7), 0 0 2px 1px rgba(203, 161, 76, 0.6)',
-        'envelope': '0 25px 60px -15px rgba(3, 10, 12, 0.6), 0 0 0 1px rgba(203, 161, 76, 0.4)',
-        'card': '0 10px 30px -5px rgba(3, 10, 12, 0.4)',
+        'luxury': '0 18px 40px -14px rgba(79, 23, 33, 0.16), 0 0 0 1px rgba(112, 38, 50, 0.14)',
+        'luxury-hover': '0 24px 50px -12px rgba(79, 23, 33, 0.24), 0 0 0 1px rgba(213, 166, 66, 0.72)',
+        'envelope': '0 25px 60px -15px rgba(79, 23, 33, 0.35), 0 0 0 1px rgba(213, 166, 66, 0.55)',
+        'card': '0 10px 28px -6px rgba(79, 23, 33, 0.12)',
       },
       keyframes: {
         float: {

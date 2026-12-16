@@ -4,68 +4,83 @@
 
 @layer base {
   :root {
-    --pearl: #0A1E24;
-    --gold: #CBA14C;
-    --gold-dark: #E5BF67;
-    --rose: #D98F82;
-    --dusty-pink: #C77E72;
-    --sage: #2D7584;
-    --deep-olive: #E5BF67;
-    --charcoal: #FFFDF9;
+    --ih-maroon: #702632;
+    --ih-red: #a83d3d;
+    --ih-gold: #d5a642;
+    --ih-ivory: #f9eed8;
+    --ih-ivory-card: #fffaf0;
+    --ih-ivory-alt: #f1dfb9;
+    --ih-green: #3d684a;
+    --ih-terracotta: #c77752;
+    --ih-ink: #2a1414;
+    --ih-ink-muted: #5d3a35;
+    --ih-on-maroon: #fff8e9;
+    --ih-on-gold: #2a1414;
+    --ih-velvet-bg: #4f1721;
+    --ih-border: rgba(112, 38, 50, 0.24);
+    --ih-border-gold: rgba(213, 166, 66, 0.72);
+
+    --pearl: var(--ih-ivory);
+    --gold: var(--ih-gold);
+    --gold-dark: var(--ih-maroon);
+    --rose: var(--ih-terracotta);
+    --dusty-pink: var(--ih-red);
+    --sage: var(--ih-green);
+    --deep-olive: var(--ih-maroon);
+    --charcoal: var(--ih-ink);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--pearl);
-    color: var(--charcoal);
+    background-color: var(--ih-ivory);
+    color: var(--ih-ink);
   }
 
   body {
-    background-color: #0A1E24;
-    background-image: 
-      radial-gradient(circle at 15% 10%, rgba(203, 161, 76, 0.12) 0%, transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(45, 117, 132, 0.18) 0%, transparent 45%),
-      radial-gradient(circle at 50% 50%, rgba(20, 52, 60, 0.3) 0%, transparent 60%);
+    background-color: var(--ih-ivory);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(213, 166, 66, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 85% 90%, rgba(112, 38, 50, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(241, 223, 185, 0.45) 0%, transparent 65%);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Custom subtle gold scrollbar */
+  /* Custom subtle maroon & gold scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #061418;
+    background: var(--ih-ivory-alt);
   }
   ::-webkit-scrollbar-thumb {
-    background: #CBA14C;
+    background: var(--ih-maroon);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #E5BF67;
+    background: var(--ih-red);
   }
 }
 
-/* Paper texture simulation */
+/* Warm heritage paper texture simulation */
 .bg-paper {
-  background-color: #0A1E24;
-  background-image: 
-    radial-gradient(#CBA14C 0.6px, transparent 0.6px), 
-    radial-gradient(#2D7584 0.6px, #0A1E24 0.6px);
+  background-color: var(--ih-ivory);
+  background-image:
+    radial-gradient(rgba(213, 166, 66, 0.24) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(112, 38, 50, 0.12) 0.75px, var(--ih-ivory) 0.75px);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
-  background-opacity: 0.15;
 }
 
 /* Gold shimmer effect */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #B58A32 0%, #F4D48A 50%, #CBA14C 100%);
+  background: linear-gradient(135deg, #8F6419 0%, #D5A642 50%, #702632 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gold-foil {
-  background: linear-gradient(110deg, #A47B25 0%, #F9E2A8 25%, #CBA14C 50%, #FFF2D6 75%, #B58A32 100%);
+  background: linear-gradient(110deg, #8F6419 0%, #E8BF63 25%, #D5A642 50%, #FFF8E9 75%, #8F6419 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -80,25 +95,25 @@
 
 /* Luxury border styles */
 .border-gold-frame {
-  border: 1px solid rgba(203, 161, 76, 0.5);
+  border: 1px solid var(--ih-border-gold);
   position: relative;
 }
 
 .border-gold-double {
-  border: 1px solid rgba(203, 161, 76, 0.6);
-  outline: 1px solid rgba(203, 161, 76, 0.3);
+  border: 1px solid var(--ih-border-gold);
+  outline: 1px solid var(--ih-border);
   outline-offset: 6px;
 }
 
 /* Deckle edge paper effect */
 .deckle-card {
-  box-shadow: 
-    0 1px 3px rgba(3, 10, 12, 0.3),
-    0 10px 30px -5px rgba(3, 10, 12, 0.5),
-    0 0 0 1px rgba(203, 161, 76, 0.35);
+  box-shadow:
+    0 2px 6px rgba(79, 23, 33, 0.08),
+    0 14px 34px -8px rgba(79, 23, 33, 0.16),
+    0 0 0 1px rgba(112, 38, 50, 0.2);
 }
 
-/* Envelope 3D styling */
+/* Envelope / Palace Gate 3D styling */
 .perspective-1000 {
   perspective: 1000px;
 }

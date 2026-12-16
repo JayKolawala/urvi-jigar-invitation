@@ -24,7 +24,7 @@ function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-paper text-charcoal selection:bg-gold/30 selection:text-white overflow-x-hidden w-full max-w-full">
+    <div className="relative min-h-screen bg-paper text-ih-ink selection:bg-ih-maroon/20 selection:text-ih-maroon overflow-x-hidden w-full max-w-full">
       {/* Floating Petals gentle animation layer across the entire page */}
       <FloatingPetals />
 
