@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -335,8 +335,40 @@ function CeremonyModal({ ceremonyIndex, onClose, onSelectIndex }) {
   );
 }
 
+const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
 export default function WeddingTimeline() {
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef(null);
+  const cardRefs = useRef([]);
+
+  const handleTrackScroll = () => {
+    const container = trackRef.current;
+    if (!container || window.innerWidth >= 768) return;
+    const center = container.scrollLeft + container.clientWidth / 2;
+    let closestIdx = 0;
+    let minDist = Infinity;
+    cardRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const elCenter = el.offsetLeft + el.offsetWidth / 2;
+      const dist = Math.abs(elCenter - center);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setActiveSlide(closestIdx);
+  };
+
+  const scrollToSlide = (idx) => {
+    const targetIdx = (idx + ceremonies.length) % ceremonies.length;
+    setActiveSlide(targetIdx);
+    const el = cardRefs.current[targetIdx];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
 
   return (
     <section
@@ -376,76 +408,133 @@ export default function WeddingTimeline() {
 
         <SectionDivider className="my-6 sm:my-10" />
 
-        {/* Arched Heritage Ceremony Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-6 items-stretch">
-          {ceremonies.map((ceremony, idx) => (
-            <motion.button
-              key={ceremony.id}
-              type="button"
-              onClick={() => setSelectedIndex(idx)}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: (idx % 3) * 0.1, duration: 0.65 }}
-              whileHover={{ y: -4 }}
-              className="group relative text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ih-gold rounded-t-[200px] rounded-b-2xl p-[5px] bg-gradient-to-b from-ih-gold/90 via-ih-gold/65 to-ih-gold/90 shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex flex-col"
-              aria-label={`View details for ${ceremony.title} on ${ceremony.date}`}
-            >
-              {/* Inner Ivory Arch Card */}
-              <div className="relative w-full h-full flex-grow rounded-t-[196px] rounded-b-[13px] bg-ih-ivory-card border border-ih-maroon/25 px-5 pt-7 pb-5 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center justify-between overflow-hidden">
-                {/* Top Hanging Bell + Scene Label */}
-                <div className="flex flex-col items-center">
-                  <HangingBellIcon className="w-4 h-5 mb-2.5 transition-transform duration-300 group-hover:rotate-6" />
-                  <span className="font-editorial text-[10px] tracking-[0.26em] uppercase text-ih-ink-muted font-semibold">
-                    {ceremony.scene}
-                  </span>
-                </div>
-
-                {/* Custom Arch Illustration */}
-                <div className="w-full my-4 px-1 transition-transform duration-500 group-hover:scale-[1.03]">
-                  <CeremonyArchIllustration type={ceremony.illustration} />
-                </div>
-
-                {/* Ceremony Title, Date/Time & Venue */}
-                <div className="w-full">
-                  <h3 className="font-cormorant text-2xl sm:text-[26px] font-bold text-ih-maroon leading-tight group-hover:text-ih-red transition-colors">
-                    {ceremony.title}
-                  </h3>
-                  <p className="font-sans text-xs font-semibold text-ih-red mt-1.5 flex items-center justify-center gap-1.5">
-                    <span>{ceremony.date}</span>
-                    <span>&bull;</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3 opacity-80" />
-                      {ceremony.time}
+        {/* Mobile: Horizontal Swipeable Arch Carousel | Desktop: 3-Column Grid */}
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-8 px-[9vw] md:px-0 pb-4 md:pb-0 -mx-4 md:mx-0 mt-6 items-stretch no-scrollbar"
+        >
+          {ceremonies.map((ceremony, idx) => {
+            const isActiveMobile = activeSlide === idx;
+            return (
+              <motion.button
+                key={ceremony.id}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => setSelectedIndex(idx)}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -36 : 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ delay: (idx % 3) * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -4 }}
+                className={`group relative flex-shrink-0 w-[78vw] max-w-[310px] md:w-auto md:max-w-none snap-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ih-gold rounded-t-[200px] rounded-b-2xl p-[5px] bg-gradient-to-b from-ih-gold/90 via-ih-gold/65 to-ih-gold/90 shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex flex-col ${
+                  isActiveMobile ? 'scale-100 opacity-100' : 'scale-[0.95] opacity-90 md:scale-100 md:opacity-100'
+                }`}
+                aria-label={`View details for ${ceremony.title} on ${ceremony.date}`}
+              >
+                {/* Inner Ivory Arch Card */}
+                <div className="relative w-full h-full flex-grow rounded-t-[196px] rounded-b-[13px] bg-ih-ivory-card border border-ih-maroon/25 px-5 pt-7 pb-5 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center justify-between overflow-hidden">
+                  {/* Top Hanging Bell + Scene Label */}
+                  <div className="flex flex-col items-center">
+                    <HangingBellIcon className="w-4 h-5 mb-2.5 transition-transform duration-300 group-hover:rotate-6" />
+                    <span className="font-editorial text-[10px] tracking-[0.26em] uppercase text-ih-ink-muted font-semibold">
+                      {ceremony.scene}
                     </span>
-                  </p>
-                  <p className="font-sans text-xs text-ih-ink-muted mt-0.5">
-                    {ceremony.venue.shortName}
-                  </p>
+                  </div>
 
-                  {/* Highlight / Dress Code Box */}
-                  <div className="mt-4 px-3 py-2.5 rounded-xl bg-ih-ivory border border-ih-maroon/20">
-                    <span className="font-editorial text-[9px] tracking-[0.24em] uppercase text-ih-ink-muted font-bold block">
-                      {ceremony.boxLabel}
-                    </span>
-                    <p className="font-sans text-xs text-ih-ink mt-0.5 leading-snug">
-                      {ceremony.boxValue}
+                  {/* Custom Arch Illustration */}
+                  <div className="w-full my-4 px-1 transition-transform duration-500 group-hover:scale-[1.03]">
+                    <CeremonyArchIllustration type={ceremony.illustration} />
+                  </div>
+
+                  {/* Ceremony Title, Date/Time & Venue */}
+                  <div className="w-full">
+                    <h3 className="font-cormorant text-2xl sm:text-[26px] font-bold text-ih-maroon leading-tight group-hover:text-ih-red transition-colors">
+                      {ceremony.title}
+                    </h3>
+                    <p className="font-sans text-xs font-semibold text-ih-red mt-1.5 flex items-center justify-center gap-1.5">
+                      <span>{ceremony.date}</span>
+                      <span>&bull;</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3 h-3 opacity-80" />
+                        {ceremony.time}
+                      </span>
                     </p>
+                    <p className="font-sans text-xs text-ih-ink-muted mt-0.5">
+                      {ceremony.venue.shortName}
+                    </p>
+
+                    {/* Highlight / Dress Code Box */}
+                    <div className="mt-4 px-3 py-2.5 rounded-xl bg-ih-ivory border border-ih-maroon/20">
+                      <span className="font-editorial text-[9px] tracking-[0.24em] uppercase text-ih-ink-muted font-bold block">
+                        {ceremony.boxLabel}
+                      </span>
+                      <p className="font-sans text-xs text-ih-ink mt-0.5 leading-snug">
+                        {ceremony.boxValue}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Bottom Action Strip */}
+                  <div className="w-full mt-4 pt-3.5 border-t border-ih-maroon/15 flex items-center justify-center">
+                    <span className="font-editorial text-[10px] tracking-[0.22em] uppercase text-ih-maroon font-bold inline-flex items-center gap-1.5 group-hover:text-ih-red transition-colors">
+                      <span>View Ceremony Details</span>
+                      <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                        &rarr;
+                      </span>
+                    </span>
                   </div>
                 </div>
+              </motion.button>
+            );
+          })}
+        </div>
 
-                {/* Bottom Action Strip */}
-                <div className="w-full mt-4 pt-3.5 border-t border-ih-maroon/15 flex items-center justify-center">
-                  <span className="font-editorial text-[10px] tracking-[0.22em] uppercase text-ih-maroon font-bold inline-flex items-center gap-1.5 group-hover:text-ih-red transition-colors">
-                    <span>View Ceremony Details</span>
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                      &rarr;
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </motion.button>
-          ))}
+        {/* Mobile Swipe Controls & Scene Pills */}
+        <div className="mt-4 flex flex-col items-center gap-2.5 md:hidden">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollToSlide(activeSlide - 1)}
+              className="p-2 rounded-full border border-ih-maroon/30 bg-ih-ivory-card text-ih-maroon active:scale-95 transition-transform cursor-pointer"
+              aria-label="Previous ceremony"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {ceremonies.map((c, idx) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => scrollToSlide(idx)}
+                  className={`min-w-[28px] h-7 px-2 rounded-full font-editorial text-[10px] font-bold tracking-wider transition-all cursor-pointer ${
+                    activeSlide === idx
+                      ? 'bg-ih-maroon text-ih-on-maroon border border-ih-gold shadow-sm scale-105'
+                      : 'bg-ih-ivory-card text-ih-ink-muted border border-ih-maroon/20'
+                  }`}
+                  aria-label={`Jump to ${c.title}`}
+                >
+                  {romanNumerals[idx]}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSlide(activeSlide + 1)}
+              className="p-2 rounded-full border border-ih-maroon/30 bg-ih-ivory-card text-ih-maroon active:scale-95 transition-transform cursor-pointer"
+              aria-label="Next ceremony"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <span className="font-editorial text-[9px] tracking-[0.22em] uppercase text-ih-ink-muted">
+            Swipe sideways &bull; Tap arch for details
+          </span>
         </div>
       </div>
     </section>

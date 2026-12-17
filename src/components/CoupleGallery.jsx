@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useTransform,
+} from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, Heart } from 'lucide-react';
 import SectionDivider from './SectionDivider';
 
@@ -51,6 +56,169 @@ const photos = [
   },
 ];
 
+function MobilePhotoDeck({ onOpenLightbox }) {
+  const [frontIndex, setFrontIndex] = useState(0);
+  const wasDraggedRef = useRef(false);
+  const dragX = useMotionValue(0);
+  const dragRotate = useTransform(dragX, [-180, 0, 180], [-14, 0, 14]);
+
+  const stepDeck = (delta) => {
+    setFrontIndex((prev) => (prev + delta + photos.length) % photos.length);
+    dragX.set(0);
+  };
+
+  const handleDragStart = () => {
+    wasDraggedRef.current = true;
+  };
+
+  const handleDragEnd = (_, info) => {
+    setTimeout(() => {
+      wasDraggedRef.current = false;
+    }, 120);
+
+    if (info.offset.x < -65 || info.velocity.x < -350) {
+      stepDeck(1);
+    } else if (info.offset.x > 65 || info.velocity.x > 350) {
+      stepDeck(-1);
+    }
+  };
+
+  const handleCardTap = (idx) => {
+    if (wasDraggedRef.current) return;
+    onOpenLightbox(idx);
+  };
+
+  // Render back-to-front so active card sits cleanly on top
+  const stackedOrder = photos
+    .map((photo, idx) => ({
+      photo,
+      idx,
+      offset: (idx - frontIndex + photos.length) % photos.length,
+    }))
+    .sort((a, b) => b.offset - a.offset);
+
+  return (
+    <div className="md:hidden mt-7 flex flex-col items-center">
+      {/* Fanned Draggable Royal Card Stack */}
+      <div className="relative w-full max-w-[305px] h-[430px] mx-auto">
+        {stackedOrder.map(({ photo, idx, offset }) => {
+          const isFront = offset === 0;
+          const restingRotate =
+            offset === 0 ? 0 : offset === 1 ? 4.5 : offset === 2 ? -4.5 : 2.5;
+          const restingX =
+            offset === 0 ? 0 : offset === 1 ? 12 : offset === 2 ? -12 : 6;
+          const restingY = offset * 8;
+          const restingScale = 1 - offset * 0.05;
+          const restingOpacity = isFront ? 1 : Math.max(0.55, 1 - offset * 0.16);
+
+          return (
+            <motion.div
+              key={photo.id}
+              style={{
+                zIndex: photos.length - offset,
+                ...(isFront ? { x: dragX, rotate: dragRotate } : {}),
+              }}
+              animate={{
+                x: isFront ? 0 : restingX,
+                y: restingY,
+                scale: restingScale,
+                rotate: isFront ? 0 : restingRotate,
+                opacity: restingOpacity,
+              }}
+              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+              drag={isFront ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.48}
+              onDragStart={isFront ? handleDragStart : undefined}
+              onDragEnd={isFront ? handleDragEnd : undefined}
+              onClick={isFront ? () => handleCardTap(idx) : undefined}
+              className={`absolute inset-0 rounded-2xl overflow-hidden bg-ih-ivory-card border-2 border-ih-gold shadow-luxury flex flex-col justify-between select-none ${
+                isFront ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
+              }`}
+            >
+              {/* Photo Window */}
+              <div className="relative w-full h-[315px] overflow-hidden bg-ih-ivory-alt">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} pointer-events-none`}
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ih-velvet/55 via-transparent to-transparent opacity-70 pointer-events-none" />
+
+                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ih-maroon/90 border border-ih-gold text-ih-on-maroon flex items-center gap-1 text-[10px] font-editorial tracking-wider uppercase">
+                  <Maximize2 className="w-3 h-3 text-ih-gold" />
+                  <span>Tap</span>
+                </div>
+                <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-ih-gold pointer-events-none" />
+              </div>
+
+              {/* Caption Strip */}
+              <div className="p-4 border-t border-ih-maroon/15 flex-grow flex flex-col justify-center bg-gradient-to-b from-ih-ivory-card to-ih-ivory-alt/70">
+                <div className="flex items-center justify-between">
+                  <span className="font-editorial text-[9px] tracking-[0.24em] uppercase text-ih-red font-semibold">
+                    {photo.subtitle}
+                  </span>
+                  <Heart className="w-3.5 h-3.5 text-ih-maroon/70" />
+                </div>
+                <h3 className="font-cormorant text-xl text-ih-ink font-semibold mt-0.5 leading-tight">
+                  {photo.title}
+                </h3>
+                <p className="font-sans text-[11px] text-ih-ink-muted mt-0.5 line-clamp-2">
+                  {photo.caption}
+                </p>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Deck Controls & Indicator */}
+      <div className="mt-7 flex flex-col items-center gap-2.5">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => stepDeck(-1)}
+            className="p-2 rounded-full border border-ih-maroon/30 bg-ih-ivory-card text-ih-maroon active:scale-95 transition-transform cursor-pointer"
+            aria-label="Previous gallery photo"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {photos.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setFrontIndex(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  frontIndex === idx
+                    ? 'w-6 bg-ih-maroon border border-ih-gold'
+                    : 'w-2 bg-ih-maroon/25'
+                }`}
+                aria-label={`Show ${photo.title}`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => stepDeck(1)}
+            className="p-2 rounded-full border border-ih-maroon/30 bg-ih-ivory-card text-ih-maroon active:scale-95 transition-transform cursor-pointer"
+            aria-label="Next gallery photo"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <span className="font-editorial text-[9px] tracking-[0.22em] uppercase text-ih-ink-muted">
+          Swipe card left or right &bull; Tap photo to zoom
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function CoupleGallery() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(null);
 
@@ -100,15 +268,22 @@ export default function CoupleGallery() {
 
         <SectionDivider className="my-6 sm:my-8" />
 
-        {/* Asymmetrical Luxury Editorial Gallery Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-stretch mt-6">
+        {/* Mobile: Interactive Fanned Swipeable Photo Stack */}
+        <MobilePhotoDeck onOpenLightbox={openLightbox} />
+
+        {/* Desktop: Asymmetrical Editorial Gallery Grid with Side-Slide & Tilt Reveal */}
+        <div className="hidden md:grid md:grid-cols-12 gap-5 sm:gap-7 items-stretch mt-6">
           {photos.map((photo, idx) => (
             <motion.div
               key={photo.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{
+                opacity: 0,
+                x: idx % 2 === 0 ? -36 : 36,
+                rotate: idx % 2 === 0 ? -1.5 : 1.5,
+              }}
+              whileInView={{ opacity: 1, x: 0, rotate: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.12, duration: 0.7 }}
+              transition={{ delay: idx * 0.1, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className={`${photo.colSpan} flex flex-col`}
             >
               <div
@@ -230,4 +405,3 @@ export default function CoupleGallery() {
     </section>
   );
 }
-
