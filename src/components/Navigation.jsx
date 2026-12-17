@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Calendar, Heart, Sparkles, Clock, Image, Users } from 'lucide-react';
+import { Menu, X, Calendar, Heart, Clock, Image, Users } from 'lucide-react';
 import ujLogo from '../assets/uj-logo-gold.png';
 
 const navLinks = [
   { href: '#hero', label: 'Home', icon: Heart },
-  { href: '#surprises', label: 'Surprises', icon: Sparkles },
   { href: '#celebrations', label: 'Celebrations', icon: Calendar },
   { href: '#family', label: 'Family', icon: Users },
   { href: '#gallery', label: 'Gallery', icon: Image },

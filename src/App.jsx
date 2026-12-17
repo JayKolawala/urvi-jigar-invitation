@@ -3,7 +3,6 @@ import Navigation from './components/Navigation';
 import WeddingOpening from './components/WeddingOpening';
 import WeddingHero from './components/WeddingHero';
 import CoupleGallery from './components/CoupleGallery';
-import ScratchCardSection from './components/ScratchCardSection';
 import WeddingTimeline from './components/WeddingTimeline';
 import WeddingCountdown from './components/WeddingCountdown';
 import FamilySection from './components/FamilySection';
@@ -48,10 +47,7 @@ function App() {
         {/* Section 1: Hero Wedding Announcement */}
         <WeddingHero />
 
-        {/* Section 2: Interactive Scratch Card Experience */}
-        <ScratchCardSection />
-
-        {/* Section 3: Three-Day Celebration Timeline */}
+        {/* Section 2: Three-Day Celebration Timeline */}
         <WeddingTimeline />
 
         {/* Section 4: Our Beloved Family (Kolawala Family & Mosad Paksh) */}
